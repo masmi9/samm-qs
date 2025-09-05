@@ -1,0 +1,41 @@
+functions:
+  Governance:
+    - Strategy & Metrics
+    - Policy & Compliance
+    - Education & Guidance
+  Design:
+    - Threat Assessment
+    - Security Requirements
+    - Secure Architecture
+  Implementation:
+    - Secure Build
+    - Secure Deployment
+    - Defect Management
+  Verification:
+    - Architecture Assessment
+    - Requirements-driven Testing
+    - Security Testing
+  Operations:
+    - Incident Management
+    - Environment Management
+    - Operational Management
+
+
+streams: # Two per practice (labels align to SAMM stream guidance language)
+  Strategy & Metrics: ["Strategy", "Measurement"]
+  Policy & Compliance: ["Policy", "Compliance"]
+  Education & Guidance: ["Training", "Guidance"]
+  Threat Assessment: ["Analysis", "Prioritization"]
+  Security Requirements: ["Functional", "Non-Functional"]
+  Secure Architecture: ["Standards", "Design Review"]
+  Secure Build: ["Build Hygiene", "Supply Chain"]
+  Secure Deployment: ["Release", "Environment"]
+  Defect Management: ["Triage", "Remediation"]
+  Architecture Assessment: ["Design Review", "Abuse-Case"]
+  Requirements-driven Testing: ["Positive", "Negative"]
+  Security Testing: ["Automated", "Manual"]
+  Incident Management: ["Preparation", "Response"]
+  Environment Management: ["Hardening", "Secrets & Config"]
+  Operational Management: ["Data Protection", "Ops Process"]
+
+levels: [1, 2, 3] # maturity levels

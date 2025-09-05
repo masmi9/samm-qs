@@ -1,0 +1,71 @@
+questions:
+  Secure Build:
+    Build Hygiene:
+      1:
+        prompts:
+          - "Do all repos enforce branch protection and mandatory code review for security-relevant changes?"
+          - "Is SAST/SCA executed in CI on every PR? Provide a recent run link."
+        evidence:
+          - "Repo protection rules screenshot/URL"
+          - "CI logs for Semgrep/BluJay runs"
+      2:
+        prompts:
+          - "Are builds reproducible and signed (commit or artifact signing)?"
+          - "Are SBOMs generated and retained per release?"
+        evidence:
+          - "Signing policy doc"
+          - "SBOM artifact sample"
+      3:
+        prompts:
+          - "Are policy-as-code gates enforcing severity/age SLAs (break glass tracked)?"
+          - "Does the org measure mean-time-to-remediate for code-level vulns?"
+        evidence:
+          - "OPA/Rego policy, pipeline gate config"
+          - "KPI dashboard screenshot"
+    Supply Chain:
+      1:
+        prompts:
+          - "Are third-party dependencies pinned (lockfiles) and scanned for CVEs?"
+        evidence:
+          - "Lockfile or Gradle/Maven pinning policy"
+      2:
+        prompts:
+          - "Do you verify provenance (Sigstore/SLSA) of critical components?"
+        evidence:
+          - "SLSA level or provenance policy"
+      3:
+        prompts:
+          - "Are you continuously monitoring for supply-chain risk (Typosquat, banlist) across org?"
+        evidence:
+          - "Org-wide feed/integration description"
+
+  Security Testing:
+    Automated:
+        1:
+          prompts:
+            - "Is DAST (e.g., ZAP) run against PRs or nightly builds?"
+          evidence: ["DAST pipeline URL or logs"]
+        2:
+          prompts:
+            - "Are tests mapped to ASVS requirements with coverage tracked?"
+          evidence: ["Traceability matrix snippet"]
+        3:
+          prompts:
+            - "Do results gate releases with SLAs and risk acceptance workflow?"
+          evidence: ["Change mgmt linkage"]
+    Manual:
+      1:
+        prompts:
+          - "Is there a periodic manual security review (pentest/arch review)?"
+        evidence: ["Recent report or internal notes"]
+      2:
+        prompts:
+          - "Are abuse-cases and authz tests part of test plans?"
+        evidence: ["Test plan excerpt"]
+      3:
+        prompts:
+          - "Do you run bug bounty or red-team with structured intake?"
+        evidence: ["Program policy or platform link"]
+
+
+  # … add remaining practices similarly (seed two more fully to start, others can be added iteratively)

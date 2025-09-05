@@ -1,0 +1,27 @@
+org:
+  name: "Soft E Technology LLC"
+  sdlc: ["Agile", "DevOps", "Waterfall"]
+  risk_appetite: "Moderate"
+
+targets:  # target practice levels in next 2-3 quarters
+  Implementation:
+    Secure Build: 2
+    Secure Development: 2
+    Defect Management: 2
+  Verification:
+    Security Testing: 2
+    Architecture Assessment: 2
+    Requirements-driven Testing: 2
+  Governance:
+    Strategy & Metrics: 2
+
+weights:
+  default: 1.0
+  overrides:
+    Implementation.Secure Build: 1.5
+    Verification.Security Testing: 1.5
+
+owners:
+  Implementation.Secure Build: "DevOps Lead"
+  Verification.Security Testing: "QA Lead"
+  Governance.Strategy & Metrics: "AppSec Lead"
