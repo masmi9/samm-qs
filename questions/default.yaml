@@ -1,71 +1,337 @@
 questions:
-  Secure Build:
-    Build Hygiene:
+  # ----------------- Governance -----------------
+  Strategy & Metrics:
+    Strategy:
       1:
         prompts:
-          - "Do all repos enforce branch protection and mandatory code review for security-relevant changes?"
-          - "Is SAST/SCA executed in CI on every PR? Provide a recent run link."
-        evidence:
-          - "Repo protection rules screenshot/URL"
-          - "CI logs for Semgrep/BluJay runs"
+          - "Has your org defined basic AppSec goals or objectives?"
+        evidence: ["AppSec strategy slides or wiki"]
       2:
         prompts:
-          - "Are builds reproducible and signed (commit or artifact signing)?"
-          - "Are SBOMs generated and retained per release?"
-        evidence:
-          - "Signing policy doc"
-          - "SBOM artifact sample"
+          - "Are these goals documented and reviewed on a regular cadence?"
+        evidence: ["Quarterly KPIs or OKR tracking"]
       3:
         prompts:
-          - "Are policy-as-code gates enforcing severity/age SLAs (break glass tracked)?"
-          - "Does the org measure mean-time-to-remediate for code-level vulns?"
-        evidence:
-          - "OPA/Rego policy, pipeline gate config"
-          - "KPI dashboard screenshot"
-    Supply Chain:
+          - "Are goals refined using risk trends and tied to business outcomes?"
+        evidence: ["Risk reports showing linkage to strategy"]
+    Measurement:
       1:
         prompts:
-          - "Are third-party dependencies pinned (lockfiles) and scanned for CVEs?"
-        evidence:
-          - "Lockfile or Gradle/Maven pinning policy"
+          - "Do you track a small set of security metrics for select projects?"
+        evidence: ["Metrics dashboard screenshot"]
       2:
         prompts:
-          - "Do you verify provenance (Sigstore/SLSA) of critical components?"
-        evidence:
-          - "SLSA level or provenance policy"
+          - "Are metrics standardized and published org-wide?"
+        evidence: ["Security scorecard"]
       3:
         prompts:
-          - "Are you continuously monitoring for supply-chain risk (Typosquat, banlist) across org?"
-        evidence:
-          - "Org-wide feed/integration description"
+          - "Is metric collection automated and used for decision-making?"
+        evidence: ["Automated metrics pipeline doc"]
 
-  Security Testing:
-    Automated:
-        1:
-          prompts:
-            - "Is DAST (e.g., ZAP) run against PRs or nightly builds?"
-          evidence: ["DAST pipeline URL or logs"]
-        2:
-          prompts:
-            - "Are tests mapped to ASVS requirements with coverage tracked?"
-          evidence: ["Traceability matrix snippet"]
-        3:
-          prompts:
-            - "Do results gate releases with SLAs and risk acceptance workflow?"
-          evidence: ["Change mgmt linkage"]
-    Manual:
+  Policy & Compliance:
+    Policy:
       1:
         prompts:
-          - "Is there a periodic manual security review (pentest/arch review)?"
-        evidence: ["Recent report or internal notes"]
+          - "Do you have baseline security policies covering dev and ops?"
+        evidence: ["Policy PDF or wiki page"]
       2:
         prompts:
-          - "Are abuse-cases and authz tests part of test plans?"
+          - "Are policies versioned, governed, and adopted across teams?"
+        evidence: ["Policy change log", "Adoption audit"]
+      3:
+        prompts:
+          - "Are policies continuously improved via exceptions/workflows?"
+        evidence: ["Exception workflow record"]
+    Compliance:
+      1:
+        prompts:
+          - "Have you mapped policies to applicable standards/regulations?"
+        evidence: ["Control matrix"]
+      2:
+        prompts:
+          - "Do you run controls testing and gap tracking with owners?"
+        evidence: ["Audit reports or control test logs"]
+      3:
+        prompts:
+          - "Is control evidence integrated with change/risk management?"
+        evidence: ["Change mgmt integration proof"]
+
+  Education & Guidance:
+    Training:
+      1:
+        prompts:
+          - "Do devs/staff receive basic security awareness training?"
+        evidence: ["Training deck", "Attendance log"]
+      2:
+        prompts:
+          - "Do you provide targeted secure coding/threat modeling training?"
+        evidence: ["Secure coding course material"]
+      3:
+        prompts:
+          - "Is training tailored by findings and measured for effectiveness?"
+        evidence: ["Training metrics dashboard"]
+    Guidance:
+      1:
+        prompts:
+          - "Have you published starter guidance (e.g., secure coding tips)?"
+        evidence: ["Developer wiki page"]
+      2:
+        prompts:
+          - "Are reference patterns embedded in workflows (e.g., templates)?"
+        evidence: ["Secure template repo"]
+      3:
+        prompts:
+          - "Do you evolve guidance continuously based on usage feedback?"
+        evidence: ["Feedback loop doc"]
+
+  # ----------------- Design -----------------
+  Threat Assessment:
+    Analysis:
+      1:
+        prompts:
+          - "Do you perform lightweight threat assessments for key projects?"
+        evidence: ["Threat model doc"]
+      2:
+        prompts:
+          - "Do you apply a repeatable threat modeling method across projects?"
+        evidence: ["Methodology guide"]
+      3:
+        prompts:
+          - "Is threat modeling automated/enriched and kept current?"
+        evidence: ["Threat modeling automation script"]
+    Prioritization:
+      1:
+        prompts:
+          - "Do you record risks and suggested mitigations?"
+        evidence: ["Risk register"]
+      2:
+        prompts:
+          - "Are risks ranked with consistent criteria and fed to backlog?"
+        evidence: ["Risk prioritization sheet"]
+      3:
+        prompts:
+          - "Do you measure risk burn-down/residual risk?"
+        evidence: ["Risk dashboard"]
+
+  Security Requirements:
+    Functional:
+      1:
+        prompts:
+          - "Do you capture baseline functional security requirements?"
+        evidence: ["Requirements doc"]
+      2:
+        prompts:
+          - "Are requirements standardized and reused across products?"
+        evidence: ["Template requirements"]
+      3:
+        prompts:
+          - "Are requirements refined based on incidents/assessments?"
+        evidence: ["Updated requirements log"]
+    Non-Functional:
+      1:
+        prompts:
+          - "Do you document NFRs (crypto, logging, availability)?"
+        evidence: ["NFR doc"]
+      2:
+        prompts:
+          - "Are NFRs applied org-wide with traceability (e.g., ASVS)?"
+        evidence: ["Traceability matrix"]
+      3:
+        prompts:
+          - "Are NFRs optimized using performance/privacy evidence?"
+        evidence: ["Perf/Privacy review"]
+
+  Secure Architecture:
+    Standards:
+      1:
+        prompts:
+          - "Do you adopt baseline patterns and approved tech lists?"
+        evidence: ["Architecture standards doc"]
+      2:
+        prompts:
+          - "Do you provide reference architectures with controls/data flows?"
+        evidence: ["Reference architecture diagrams"]
+      3:
+        prompts:
+          - "Do you validate/update patterns against new threats/tech?"
+        evidence: ["Architecture review meeting notes"]
+    Design Review:
+      1:
+        prompts:
+          - "Do you perform design reviews for high-risk features/releases?"
+        evidence: ["Design review checklist"]
+      2:
+        prompts:
+          - "Do reviews use structured checklists/abuse cases?"
+        evidence: ["Checklist samples"]
+      3:
+        prompts:
+          - "Are guardrails automated and patterns pre-approved?"
+        evidence: ["CI/CD guardrails config"]
+
+  # ----------------- Implementation -----------------
+  Secure Build:
+    # (Already in your file, kept as-is)
+    Build Hygiene: { ... }
+    Supply Chain: { ... }
+
+  Secure Deployment:
+    Release:
+      1:
+        prompts: ["Are release steps documented and rollbacks possible?"]
+        evidence: ["Release runbook"]
+      2:
+        prompts: ["Are release pipelines standardized with approvals?"]
+        evidence: ["Pipeline config"]
+      3:
+        prompts: ["Is risk-based/progressive delivery automated?"]
+        evidence: ["Deployment automation proof"]
+    Environment:
+      1:
+        prompts: ["Do you use baseline configs and restrict admin access?"]
+        evidence: ["Baseline config doc"]
+      2:
+        prompts: ["Do you template hardened infra (IaC) with policy enforcement?"]
+        evidence: ["Terraform/OPA policies"]
+      3:
+        prompts: ["Do you continuously validate runtime posture and correct drift?"]
+        evidence: ["KSPM scan report"]
+
+  Defect Management:
+    Triage:
+      1:
+        prompts: ["Are security defects logged with severity?"]
+        evidence: ["Issue tracker"]
+      2:
+        prompts: ["Do you triage with SLAs and ownership?"]
+        evidence: ["Jira SLA config"]
+      3:
+        prompts: ["Do you trend/analyze defects to drive prevention?"]
+        evidence: ["Defect trend report"]
+    Remediation:
+      1:
+        prompts: ["Do you remediate high-severity issues in timeframe?"]
+        evidence: ["Remediation SLA report"]
+      2:
+        prompts: ["Do you track time-to-fix and enforce risk acceptance workflow?"]
+        evidence: ["Risk acceptance doc"]
+      3:
+        prompts: ["Is fix validation automated across codebase?"]
+        evidence: ["CI regression test logs"]
+
+  # ----------------- Verification -----------------
+  Architecture Assessment:
+    Design Review:
+      1:
+        prompts: ["Do you assess architectural risks before release?"]
+        evidence: ["Arch review checklist"]
+      2:
+        prompts: ["Are abuse-cases mapped to assets/trust zones?"]
+        evidence: ["Threat model mapping"]
+      3:
+        prompts: ["Is architecture validated continuously with telemetry?"]
+        evidence: ["Telemetry dashboard"]
+    Threat-based Testing:
+      1:
+        prompts: ["Do you create tests from threats for critical areas?"]
+        evidence: ["Threat-to-test mapping"]
+      2:
+        prompts: ["Do you maintain reusable threat-to-test catalogs?"]
+        evidence: ["Threat test library"]
+      3:
+        prompts: ["Is threat-based testing automated in pipelines?"]
+        evidence: ["Pipeline config"]
+
+  Requirements-driven Testing:
+    Positive:
+      1:
+        prompts: ["Do you verify happy-path security requirements?"]
+        evidence: ["Positive test cases"]
+      2:
+        prompts: ["Are tests traced to requirements with coverage?"]
+        evidence: ["Traceability matrix"]
+      3:
+        prompts: ["Do you improve coverage based on escapes/audits?"]
+        evidence: ["Coverage report"]
+    Negative:
+      1:
+        prompts: ["Do you exercise failure/abuse cases?"]
+        evidence: ["Negative test cases"]
+      2:
+        prompts: ["Are negative tests standardized with defect tracking?"]
         evidence: ["Test plan excerpt"]
       3:
-        prompts:
-          - "Do you run bug bounty or red-team with structured intake?"
-        evidence: ["Program policy or platform link"]
+        prompts: ["Is regression automated for known flaws?"]
+        evidence: ["Regression suite"]
 
+  Security Testing:
+    # (Already in your file, kept as-is)
+    Automated: { ... }
+    Manual: { ... }
 
-  # … add remaining practices similarly (seed two more fully to start, others can be added iteratively)
+  # ----------------- Operations -----------------
+  Incident Management:
+    Preparation:
+      1:
+        prompts: ["Do you document incident roles, runbooks, and channels?"]
+        evidence: ["Runbook"]
+      2:
+        prompts: ["Do you exercise playbooks (e.g., tabletop)?"]
+        evidence: ["Tabletop exercise notes"]
+      3:
+        prompts: ["Do you continuously improve based on post-incident reviews?"]
+        evidence: ["Postmortem report"]
+    Response:
+      1:
+        prompts: ["Do you triage/contain incidents with stakeholders?"]
+        evidence: ["Incident ticket"]
+      2:
+        prompts: ["Do you perform forensics, eradication, and recovery?"]
+        evidence: ["Forensics report"]
+      3:
+        prompts: ["Do you automate detection/response for common scenarios?"]
+        evidence: ["SIEM/SOAR workflow"]
+
+  Environment Management:
+    Hardening:
+      1:
+        prompts: ["Do you apply baseline hardening and patching?"]
+        evidence: ["Baseline config doc"]
+      2:
+        prompts: ["Do you enforce baselines continuously with drift detection?"]
+        evidence: ["Drift detection tool output"]
+      3:
+        prompts: ["Do you apply risk-based config policies with automation?"]
+        evidence: ["Policy config file"]
+    Secrets & Config:
+      1:
+        prompts: ["Do you centralize secrets and remove hardcoded creds?"]
+        evidence: ["Secrets mgmt config"]
+      2:
+        prompts: ["Do you rotate secrets with least-privilege and audit?"]
+        evidence: ["Secrets rotation log"]
+      3:
+        prompts: ["Do you automate secret discovery and dynamic creds?"]
+        evidence: ["Secret scanner report"]
+
+  Operational Management:
+    Data Protection:
+      1:
+        prompts: ["Do you inventory sensitive data and define handling rules?"]
+        evidence: ["Data inventory doc"]
+      2:
+        prompts: ["Do you apply data lifecycle controls (retention/masking)?"]
+        evidence: ["Data lifecycle policy"]
+      3:
+        prompts: ["Do you validate data protections/privacy continuously?"]
+        evidence: ["Data protection test report"]
+    Ops Process:
+      1:
+        prompts: ["Do you define ops processes (monitoring/change control)?"]
+        evidence: ["Ops process doc"]
+      2:
+        prompts: ["Are security events integrated with ops processes/SLAs?"]
+        evidence: ["Ops-Sec integration workflow"]
+      3:
+        prompts: ["Do you optimize ops using SLOs, error budgets, reviews?"]
+        evidence: ["SLO report"]

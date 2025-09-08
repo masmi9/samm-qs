@@ -1,9 +1,23 @@
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
+import math
+
+def _collect_refs_for_gap(practice: str, current: float, target:int, 
+                          mappings: Optional[Dict[str, Dict[str, List[str]]]]) -> List[str]:
+    if not mappings or practice not in mappings:
+        return []
+    refs = set()
+    start_level = math.floor(current) + 1
+    for lvl in range(start_level, target + 1):
+        level_refs = mappings[practice].get(str(lvl), [])
+        for r in level_refs:
+            refs.add(r)
+    return sorted(refs)
 
 def build_roadmap(
     scores: Dict[str, float], 
     targets: Dict[str, int], 
     owners: Dict[str, str],
+    mappings: Optional[Dict[str, Dict[str, List[str]]]] = None,
 ) -> List[dict]:
     items: List[dict] = []
 
@@ -28,9 +42,10 @@ def build_roadmap(
             "next_steps": f"Meet remaining criteria for ML{int(current_f)+1}..ML{target_i}",
         }
 
-        # Back-compat aliases if other code expects these names:
-        item["current"] = item["current"]
-        item["target"] = item["target"]
+        # attach compliance references for the missing levels
+        refs = _collect_refs_for_gap(practice, current_f, target_i, mappings)
+        if refs:
+            item["compliances_refs"] = "; ".join(refs)
 
         items.append(item)
 

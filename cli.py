@@ -1,4 +1,4 @@
-import json, csv
+import json, csv, textwrap
 from pathlib import Path
 import yaml
 import questionary as q
@@ -10,13 +10,17 @@ from rich import box
 
 from engine.scorer import Scorer
 from engine.roadmap import build_roadmap
+from exports.matrix_export import export_compliance_matrices
 
 ROOT = Path(__file__).parent
 console = Console()
 
-def load_yaml(p: Path):
+def safe_load_yaml(p: Path):
+    if not p.exists():
+        return {}
     with open(p, 'r', encoding='utf-8') as f:
-        return yaml.safe_load(f)
+        data = yaml.safe_load(f)
+        return data or {}
     
 def pick_scale(prompt: str) -> float:
     choice = q.select(
@@ -120,9 +124,15 @@ def print_roadmap_table(roadmap: list[dict]):
     console.print(table)
 
 def main():
-    model = load_yaml(ROOT / "model" / "samm_v2_1.yaml")
-    questions = load_yaml(ROOT / "questions" / "default.yaml")
-    org = load_yaml(ROOT / "config" / "org.yaml")
+    model = safe_load_yaml(ROOT / "model" / "samm_v2_1.yaml")
+    questions = safe_load_yaml(ROOT / "questions" / "default.yaml")
+    org = safe_load_yaml(ROOT / "config" / "org.yaml")
+    mappings_y = safe_load_yaml(ROOT / "data" / "mappings.yaml")
+    compliance_map = (mappings_y or {}). get("mappings", {})
+
+    org_name = (org.get("org") or {}).get("name") if isinstance(org.get("org"), dict) else org.get("org", {}).get("name")
+    if org_name: 
+        console.print(Panel.fit(f"Assessing: [bold]{org_name}[/]", border_style="blue"))
 
     captured = run_interview(model, questions)
 
@@ -145,7 +155,8 @@ def main():
             if owner:
                 owners_map[p] = owner
 
-    roadmap = build_roadmap(practice_scores, targets_map, owners_map)
+    # Build roadmap WITH compliance mappings
+    roadmap = build_roadmap(practice_scores, targets_map, owners_map, mappings=compliance_map)
 
     Path("outputs").mkdir(exist_ok=True)
     (Path("outputs") / "scores.json").write_text(
@@ -159,6 +170,29 @@ def main():
                             border_style="green"))
     print_scores_table(practice_scores)
     print_roadmap_table(roadmap)
+
+    # After building 'roadmap' and writing outputs...
+    export_compliance_matrices(
+        practice_scores=practice_scores,
+        targets_map=targets_map,
+        mappings=compliance_map,
+        outdir=Path("outputs"),
+    )
+    console.print(Panel.fit(
+        "Compliance matrices written: [bold]outputs/matrix_current.csv[/] and "
+        "[bold]outputs/matrix_gap_to_target.csv[/].",
+        border_style="blue"
+    ))
+
+    # Cadence reminder
+    cad = org.get("cadence", {}) or {}
+    if cad:
+        console.print(Panel.fit(
+            f"Cadence — Assessment: [bold]{cad.get('assessment','annual')}[/], "
+            f"KPI review: [bold]{cad.get('kpi_review','quarterly')}[/], "
+            f"Reporting: [bold]{cad.get('reporting','executive')}[/].",
+            border_style="cyan"
+        ))
 
 if __name__ == "__main__":
     main()

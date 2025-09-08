@@ -1,3 +1,8 @@
+version: "2.1"
+# NOTE: Paraphrased maturity objectives based on the public OWASP SAMM v2 structure.
+# They follow the same intent (ML1 = initial, ML2 = structured, ML3 = optimized),
+# but wording is original so you can adapt internally and avoid quoting limits.
+
 functions:
   Governance:
     - Strategy & Metrics
@@ -39,3 +44,164 @@ streams: # Two per practice (labels align to SAMM stream guidance language)
   Operational Management: ["Data Protection", "Ops Process"]
 
 levels: [1, 2, 3] # maturity levels
+
+practices:
+  Governance:
+    Strategy & Metrics:
+      streams:
+        Strategy:
+          ML1: "Define basic AppSec goals and identify stakeholders for the program."
+          ML2: "Maintain a documented strategy with KPIs reviewed on a regular cadence."
+          ML3: "Continuously refine strategy using risk trends and business outcomes."
+        Measurement:
+          ML1: "Track a small set of security metrics for key applications or teams."
+          ML2: "Standardize metric collection across products; publish scorecards."
+          ML3: "Automate measurement; use leading/lagging indicators to drive action."
+    Policy & Compliance:
+        streams:
+          Policy:
+            ML1: "Establish baseline development/operations security policies."
+            ML2: "Version, govern, and roll out policies; verify adoption."
+            ML3: "Continuously improve policies via evidence and exception workflows."
+          Compliance:
+            ML1: "Map policies to applicable standards/regulations for scoped products."
+            ML2: "Operate controls testing and gap tracking with owners/SLA."
+            ML3: "Integrate control evidence/audits with change management and risk."
+    Education & Guidance:
+        streams:
+          Training:
+            ML1: "Provide role-aware security awareness for developers and staff."
+            ML2: "Deliver targeted training (secure coding, threat modeling) with tracking."
+            ML3: "Tailor curriculum based on findings/trends; measure behavior change."
+          Guidance:
+            ML1: "Publish starter guidance (secure coding tips, approved libraries)."
+            ML2: "Offer reference patterns/how-to guides embedded in developer workflows."
+            ML3: "Continuously evolve guidance via feedback loops and usage analytics."
+
+  Design:
+    Threat Assessment:
+      streams:
+        Analysis:
+          ML1: "Perform lightweight threat assessment for critical changes or apps."
+          ML2: "Apply a repeatable threat modeling method across projects."
+          ML3: "Automate/enrich models and keep them current as architectures evolve."
+        Prioritization:
+          ML1: "Record top risks and suggested mitigations."
+          ML2: "Rank risks with consistent criteria; integrate into backlog planning."
+          ML3: "Drive measurable risk reduction (risk burn-down, residual risk)."
+    Security Requirements:
+      streams:
+        Functional:
+          ML1: "Capture baseline security requirements (authn, authz, input handling)."
+          ML2: "Standardize security user stories with testable acceptance criteria."
+          ML3: "Continuously refine requirements based on incidents/assessments."
+        Non-Functional:
+          ML1: "Document NFRs (crypto, logging, privacy, availability) for products."
+          ML2: "Apply org-wide NFR profiles (e.g., ASVS) with traceability."
+          ML3: "Optimize NFRs using evidence (perf, reliability, privacy-by-design)."
+    Secure Architecture:
+      streams:
+        Standards:
+          ML1: "Adopt baseline architecture patterns and approved technology lists."
+          ML2: "Provide reference architectures with controls and data-flow guidance."
+          ML3: "Continuously validate patterns against emerging threats and tech shifts."
+        Design Review:
+          ML1: "Perform design reviews for high-risk features or releases."
+          ML2: "Use structured checklists/abuse-cases; record outcomes/owners."
+          ML3: "Automate guardrails and pre-approved patterns; track design debt."
+
+  Implementation:
+    Secure Build:
+      streams:
+        Build Hygiene:
+          ML1: "Run SAST/SCA in CI; enforce reviews/branch protection for sensitive changes."
+          ML2: "Enable reproducible, signed builds; retain SBOMs per release."
+          ML3: "Enforce policy-as-code gates; measure remediation lead/cycle time."
+        Supply Chain:
+          ML1: "Pin dependencies and scan for CVEs; maintain allow/deny lists."
+          ML2: "Verify provenance for critical components (e.g., attestations/SLSA)."
+          ML3: "Continuously monitor ecosystem risks (typosquats, confusion)."
+    Secure Deployment:
+      streams:
+        Release:
+          ML1: "Document release steps and basic checks; support rollback."
+          ML2: "Standardize release pipelines with approvals and environment parity."
+          ML3: "Automate change risk assessment and progressive delivery with guardrails."
+        Environment:
+          ML1: "Use baseline configs; restrict admin access and direct internet exposure."
+          ML2: "Template hardened infrastructure (IaC) with policy enforcement."
+          ML3: "Continuously validate runtime posture/drift and correct automatically."
+    Defect Management:
+      streams:
+        Triage:
+          ML1: "Log security defects with severity; acknowledge all intake sources."
+          ML2: "Triage with SLAs/ownership; deduplicate and relate issues."
+          ML3: "Use trend analysis to drive prevention and backlog balance."
+        Remediation:
+          ML1: "Remediate high-severity issues in a defined timeframe."
+          ML2: "Track time-to-fix and debt; enforce risk acceptance workflow."
+          ML3: "Automate fix validation and verify eradication across codebase."
+
+  Verification:
+    Architecture Assessment:
+      streams:
+        Design Review:
+          ML1: "Assess key architectural risks before major changes ship."
+          ML2: "Use structured scenarios/abuse-cases mapped to assets/trust zones."
+          ML3: "Continuously validate architecture risks with telemetry and tests."
+        Threat-based Testing:
+          ML1: "Create tests derived from identified threats for critical areas."
+          ML2: "Maintain reusable threat-to-test catalogs; measure coverage."
+          ML3: "Automate generation/execution of threat-based tests in pipelines."
+    Requirements-driven Testing:
+      streams:
+        Positive:
+          ML1: "Verify security requirements are implemented for expected flows."
+          ML2: "Trace test cases to requirements with coverage metrics."
+          ML3: "Continuously improve coverage based on escapes and audits."
+        Negative:
+          ML1: "Exercise failure/abuse cases (invalid inputs, rate limits)."
+          ML2: "Standardize negative/security tests; track defect discovery rate."
+          ML3: "Automate regression suites for known classes of flaws."
+    Security Testing:
+      streams:
+        Automated:
+          ML1: "Run automated DAST/IAST or equivalent against builds/PRs."
+          ML2: "Gate on severity/age thresholds; track false-positive rates."
+          ML3: "Risk-adaptive testing chosen by change impact/coverage gaps."
+        Manual:
+          ML1: "Perform periodic expert reviews or pentests on scoped apps."
+          ML2: "Systematically test authz, multi-tenant, and business-logic abuses."
+          ML3: "Run bug bounty/red team with structured intake and learning loops."
+
+  Operations:
+    Incident Management:
+      streams:
+        Preparation:
+          ML1: "Document incident roles, runbooks, and communication channels."
+          ML2: "Exercise playbooks (tabletops) and maintain on-call readiness."
+          ML3: "Continuously improve based on post-incident reviews and metrics."
+        Response:
+          ML1: "Triage and contain; coordinate with stakeholders."
+          ML2: "Perform forensics, eradication, and verified recovery."
+          ML3: "Automate detection/response for common scenarios; measure MTTR."
+    Environment Management:
+      streams:
+        Hardening:
+          ML1: "Apply baseline hardening/patching for hosts, containers, and services."
+          ML2: "Continuously enforce baselines with drift detection."
+          ML3: "Use risk-based configuration policies with corrective automation."
+        Secrets & Config:
+          ML1: "Centralize secrets; remove hardcoded credentials."
+          ML2: "Rotate secrets with least-privilege and audited access."
+          ML3: "Adopt automated secret discovery and dynamic credentials."
+    Operational Management:
+      streams:
+        Data Protection:
+          ML1: "Inventory sensitive data and define handling rules."
+          ML2: "Apply data lifecycle controls (retention, masking, backup tests)."
+          ML3: "Continuously validate data protections and privacy requirements."
+        Ops Process:
+          ML1: "Define ops processes (monitoring, backlog, change control)."
+          ML2: "Integrate security events into ops processes with clear SLAs."
+          ML3: "Optimize operations using SLOs, error budgets, and blameless reviews."
